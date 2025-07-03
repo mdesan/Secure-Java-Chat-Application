@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.chat.controllers.LoginController">
+
+    <center>
+        <VBox spacing="10" alignment="CENTER" style="-fx-translate-y: -40;">
+
+            <Label text="Login "  style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Region minHeight="20"/>
+
+            <VBox alignment="TOP_LEFT" maxWidth="300">
+                <Label text="Username or Email" />
+                <TextField fx:id="usernameTextField" />
+            </VBox>
+            <Region minHeight="20"/>
+            <VBox alignment="TOP_LEFT" maxWidth="300">
+                <Label text="Password"/>
+                <TextField fx:id="passwordTextField"/>
+            </VBox>
+
+            <VBox alignment="CENTER">
+                <Label text="Username or password is incorrect. Try again."
+                       textFill="red"
+                       fx:id="wrongCredentialsError"
+                       visible="false"
+                       managed="false"
+                />
+            </VBox>
+
+            <Region minHeight="5"/>
+
+
+            <VBox alignment="CENTER">
+                <Button text="Log in" fx:id="loginButton" maxWidth="80" onAction="#goToMainUI"/>
+            </VBox>
+
+            <Region minHeight="10"/>
+
+
+
+            <HBox alignment="CENTER">
+                <Label text="New to Chat? "/>
+                <Hyperlink text="Sign up" onAction="#goToSignupPage"/>
+            </HBox>
+
+
+        </VBox>
+    </center>
+</BorderPane>

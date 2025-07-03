@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.chat.controllers.SignUpController">
+
+    <center>
+        <VBox spacing="10" alignment="CENTER" style="-fx-translate-y: -40;">
+
+            <Label text="Welcome to Chat!" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Sign up" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Region minHeight="20"/>
+
+            <VBox alignment="TOP_LEFT" maxWidth="300">
+                <Label text="Email Address" />
+                <TextField fx:id="emailTextField" />
+            </VBox>
+            <Region minHeight="20"/>
+
+            <VBox alignment="TOP_LEFT" maxWidth="300">
+                <Label text="Username" />
+                <TextField fx:id="usernameTextField" />
+            </VBox>
+            <Region minHeight="20"/>
+
+            <VBox alignment="TOP_LEFT" maxWidth="300">
+                <Label text="Password"/>
+                <TextField fx:id="passwordTextField"/>
+            </VBox>
+
+            <VBox>
+                <Label text="Email is already registered." textFill="red" visible="false" managed="false"/>
+            </VBox>
+
+            <VBox alignment="CENTER">
+                <Button text="Sign up" fx:id="signUpButton" maxWidth="80" onAction="#handleSignup"/>
+            </VBox>
+
+            <Region minHeight="10"/>
+
+            <HBox alignment="CENTER">
+                <Label text="Have an account? "/>
+                <Hyperlink text="Log in" onAction="#goToLoginPage"/>
+            </HBox>
+
+
+        </VBox>
+    </center>
+</BorderPane>

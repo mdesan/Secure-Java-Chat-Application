@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<?import javafx.scene.shape.Rectangle?>
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.chat.controllers.MainChatController">
+
+    <!-- left panel section-->
+    <VBox prefWidth="300" minWidth="250" maxWidth="350" style=" -fx-border-color: #dee2e6; -fx-border-width: 9;">
+
+        <Region minHeight="20"/>
+        <HBox spacing="15" alignment="CENTER">
+            <Button prefWidth="60" onAction="#showConvoContent">
+                <graphic>
+                    <ImageView>
+                        <image>
+                            <Image url = "@message-square.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Separator orientation="VERTICAL"/>
+
+            <Button prefWidth="60" onAction="#showContactsContent">
+                <graphic>
+                    <ImageView>
+                        <image>
+                            <Image url = "@users.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Separator orientation="VERTICAL"/>
+
+            <Button prefWidth="60" onAction="#showAddFriendContent">
+                <graphic>
+                    <ImageView>
+                        <image>
+                            <Image url = "@user-plus.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <Region minHeight="20"/>
+
+        <Rectangle width="282" height="5" fill="#dee2e6"/>
+
+        <StackPane fx:id="leftPanelContent" >
+
+            <VBox fx:id="convoContent">
+                <Label text="Chats"/>
+            </VBox>
+
+            <VBox fx:id="contactsContent" visible="false">
+                <Label text="Contact List"/>
+            </VBox>
+
+            <VBox fx:id="addFriendContent" visible="false">
+                <Label text="Add Contacts"/>
+            </VBox>
+
+        </StackPane>
+
+
+
+
+    </VBox>
+
+
+    <!-- main chat section -->
+    <VBox  HBox.hgrow="ALWAYS" style="-fx-background-color: #f8f9fa;" >
+
+
+        <HBox  >
+            <Label style="-fx-font-size: 16px; -fx-padding: 10;"  fx:id="header" text="dMolthu69"/>
+        </HBox>
+
+
+
+        <ListView fx:id="messageListView" VBox.vgrow="ALWAYS">
+
+        </ListView>
+
+
+        <HBox spacing="10" style="-fx-padding: 10;">
+
+            <TextField prefHeight="35" HBox.hgrow="ALWAYS" fx:id="messageInput"> </TextField>
+
+            <Button fx:id="attachFileButton" prefHeight="35" >
+                <graphic>
+                    <ImageView>
+                        <image>
+                            <Image url = "@paperclip.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+
+            <Button fx:id="sendButton" prefHeight="35" >
+                <graphic>
+                    <ImageView>
+                        <image>
+                            <Image url = "@send.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+        </HBox>
+
+    </VBox>
+
+
+</HBox>
