@@ -1,6 +1,6 @@
 package com.example.chat.models;
 
-import java.security.Timestamp;
+import java.sql.Timestamp;
 
 public class User {
 

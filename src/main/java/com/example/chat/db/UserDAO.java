@@ -7,10 +7,11 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+
 public class UserDAO {
 
     //if false -> register user
-    public boolean isUsernameTaken(String username) throws SQLException {
+    public static boolean isUsernameTaken(String username)  {
 
         String query = "select count(*) from users where username = ?";
 
@@ -31,7 +32,7 @@ public class UserDAO {
 
     }
 
-    public boolean isEmailTaken(String email){
+    public static boolean isEmailTaken(String email){
         String query = "select count(*) from users where email = ?";
 
         try(Connection connection = DBConnection.getConnection();
@@ -51,8 +52,8 @@ public class UserDAO {
     }
 
     //add user to database
-    public boolean registerUser(User user) throws SQLException {
-        String query  = "insert into  users (username, email, password) values (?, ?, ?)";
+    public static boolean registerUser(User user)  {
+        String query  = "insert into  users (username, email, hashed_password) values (?, ?, ?)";
 
         try(Connection connection = DBConnection.getConnection();
             PreparedStatement statement = connection.prepareStatement(query)){
@@ -71,6 +72,53 @@ public class UserDAO {
         }
 
     }
+
+    //
+    public static boolean deleteAccount(User user){
+        String query = "delete from users where id = ?";
+
+
+        try(Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(query) ){
+
+            statement.setString(1, String.valueOf(user.getId()));
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected >0;
+
+        }
+        catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+
+    }
+
+    public static User getUserFromDatabase(String usrOrEmail){
+        String query = "select * from users where username = ? or email = ?";
+
+        try(Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(query)){
+
+            statement.setString(1, usrOrEmail);
+            statement.setString(2, usrOrEmail);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if(resultSet.next()){
+                return new User(resultSet.getInt("id"), resultSet.getString("username"), resultSet.getString("email"),
+                        resultSet.getString("hashed_Password"), resultSet.getTimestamp("created_At"));
+
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+
+    }
+
+
 
 
 

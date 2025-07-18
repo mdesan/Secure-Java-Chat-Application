@@ -12,9 +12,9 @@ public class Validator {
         return (pw.length() >=8 ) && hasOneLowercase(pw) && hasOneUppercase(pw) && hasOneSpecial(pw);
     }
 
-    public static boolean isValidUsername(String username){
-        return username!=null;
-    }
+//    public static boolean isValidUsername(String username){
+//        return username!=null;
+//    }
 
 
     // helper methods

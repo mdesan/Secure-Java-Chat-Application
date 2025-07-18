@@ -29,9 +29,23 @@
                 <TextField fx:id="passwordTextField"/>
             </VBox>
 
-            <VBox>
-                <Label text="Email is already registered." textFill="red" visible="false" managed="false"/>
+            <!-- WARNING TEXT -->
+            <VBox alignment="CENTER">
+                <Label text="Email is already registered." fx:id="emailTakenLabel" textFill="red" visible="false" managed="false"/>
             </VBox>
+            <VBox alignment="CENTER">
+                <Label text="Please enter a valid email." fx:id="invalidEmailLabel" textFill="red" visible="false" managed="false"/>
+            </VBox>
+            <VBox alignment="CENTER">
+                <Label text="Please enter a valid password.(1 lowercase; 1 Uppercase; 1 special character.)" fx:id="invalidPasswordLabel" textFill="red" visible="false" managed="false"/>
+            </VBox>
+            <VBox alignment="CENTER">
+                <Label text="Username is taken." fx:id="usernameTakenLabel" textFill="red" visible="false" managed="false"/>
+            </VBox>
+            <VBox alignment="CENTER">
+                <Label text="Please enter all fields." fx:id="enterAllFieldsLabel" textFill="red" visible="false" managed="false"/>
+            </VBox>
+            <!-- ======================================================================================== -->
 
             <VBox alignment="CENTER">
                 <Button text="Sign up" fx:id="signUpButton" maxWidth="80" onAction="#handleSignup"/>
