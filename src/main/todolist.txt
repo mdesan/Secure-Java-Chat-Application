@@ -10,7 +10,7 @@
 
                     Basic Stuff
 
-- make confirm password method
+- make confirm password method in signup page
 
 - set unvisited for hyperlinks in settings content
 

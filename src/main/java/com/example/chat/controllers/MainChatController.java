@@ -39,6 +39,9 @@ public class MainChatController {
     public Button confirmDeleteAccount;
     public Button cancelDelAccBtn;
     public Label incorrectPwLbl;
+    public TextField changePwBtn;
+    public Label entrNewPwLbl;
+    public Label entrNewPwAgainLbl;
 
     public void showConvoContent(){
         convoContent.setVisible(true);
