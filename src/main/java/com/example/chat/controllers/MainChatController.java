@@ -1,24 +1,30 @@
 package com.example.chat.controllers;
 
+import com.example.chat.db.MessageDAO;
 import com.example.chat.db.UserDAO;
+import com.example.chat.models.Message;
 import com.example.chat.models.User;
 import com.example.chat.util.PasswordUtil;
 import com.example.chat.util.Session;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Hyperlink;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.ResourceBundle;
 
 
-public class MainChatController {
+public class MainChatController implements Initializable {
     public StackPane leftPanelContent;
     public VBox convoContent;
     public VBox contactsContent;
@@ -43,6 +49,22 @@ public class MainChatController {
     public Label entrNewPwLbl;
     public Label entrNewPwAgainLbl;
 
+
+    public ListView<User> searchResultsList;
+    public TextField searchFriendsBar;
+    public Button searchFriendsBtn;
+    public ListView convosListView;
+    public TextField searchConvosBar;
+    public Button searchConvosBtn;
+
+    //main chat
+    public Label header;
+    public ListView<Message> messageListView;
+
+
+    private  ObservableList<User> contactList = FXCollections.observableArrayList();
+    public  ListView<User> contactsListView;
+
     public void showConvoContent(){
         convoContent.setVisible(true);
         contactsContent.setVisible(false);
@@ -64,8 +86,13 @@ public class MainChatController {
         convoContent.setVisible(false);
         contactsContent.setVisible(false);
         addFriendContent.setVisible(true);
-
         settingsContent.setVisible(false);
+        searchFriendsBar.clear();
+        searchResultsList.getItems().clear();
+
+
+
+
 
     }
 
@@ -159,4 +186,43 @@ public class MainChatController {
         confirmDeleteAccount.setVisible(false);
         incorrectPwLbl.setVisible(false);
     }
+
+
+    public void handleSearchFriends(ActionEvent actionEvent) throws SQLException {
+
+        List<User> list = UserDAO.searchForUser(searchFriendsBar.getText());
+
+        ObservableList<User> observableUsers = FXCollections.observableArrayList(list);
+        searchResultsList.setItems(observableUsers);
+
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        searchResultsList.setCellFactory(listView -> new UserCell(this));
+        contactsListView.setCellFactory(listView -> new ContactCell(this));
+        messageListView.setCellFactory(list -> new MessageCell());
+
+
+    }
+
+
+    public  void refreshContacts() {
+        List<User> contacts = UserDAO.getContacts(Session.getCurrentUser());
+        contactsListView.getItems().setAll(contacts);
+    }
+
+
+    public void loadConversation(User selectedUser){
+
+        int currentUserID = Session.getCurrentUser().getId();
+        int selectedUserId = selectedUser.getId();
+
+        List<Message> conversation = MessageDAO.getCoversation(currentUserID, selectedUserId);
+
+        messageListView.getItems().setAll(conversation);
+
+    }
+
+
 }

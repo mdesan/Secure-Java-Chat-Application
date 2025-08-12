@@ -91,15 +91,27 @@ public class SignUpController {
             User user = new User(username, email, hp );
             UserDAO.registerUser(user);
 
+
+
+            user = UserDAO.getUserFromDatabase(user.getUsername());
+
+            Session.clear();
             Session.setCurrentUser(user);
 
-            //go to mainchat ui
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/chat/mainchat-view.fxml"));
-            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             Scene scene = new Scene(loader.load(), 850, 750);
+
+// 💡 Always get the controller *after* loading the FXML
+            MainChatController controller = loader.getController();
+
+// 🟢 Now it's safe to call methods on the controller
+            controller.refreshContacts();
+
+            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             stage.setScene(scene);
 
-            }
+
+        }
 
         }
 

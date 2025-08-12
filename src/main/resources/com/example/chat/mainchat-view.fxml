@@ -57,16 +57,104 @@
 
         <StackPane fx:id="leftPanelContent" VBox.vgrow="ALWAYS">
 
+            <!-- Conversations -->
+
             <VBox fx:id="convoContent">
-                <Label text="Chats"/>
+
+                <HBox alignment="CENTER">
+                    <Label text="Chats" style="-fx-font-weight: bold"/>
+                </HBox>
+
+                <Region minHeight="10"/>
+
+                <HBox>
+                    <TextField fx:id="searchConvosBar" promptText="Search for chats..." HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="searchConvosBtn" >
+                        <graphic>
+                            <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                                <image>
+                                    <Image url = "@search.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+
+                <Separator/>
+
+                <ListView fx:id="convosListView" VBox.vgrow="ALWAYS">
+                </ListView>
+
+
             </VBox>
+
+
+
+
+
+
+
+            <!-- contact list  -->
 
             <VBox fx:id="contactsContent" visible="false">
-                <Label text="Contact List"/>
+                <HBox alignment="CENTER">
+                    <Label text="Contacts" style="-fx-font-weight: bold"/>
+                </HBox>
+
+                <Region minHeight="10"/>
+
+                <HBox>
+                    <TextField fx:id="searchContactsBar" promptText="Search for contacts..." HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="searchContactsBtn" >
+                        <graphic>
+                            <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                                <image>
+                                    <Image url = "@search.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+
+                <Separator/>
+
+                <ListView fx:id="contactsListView" VBox.vgrow="ALWAYS">
+                </ListView>
+
             </VBox>
 
+
+            <!-- searching & adding friends-->
+
             <VBox fx:id="addFriendContent" visible="false">
-                <Label text="Add Contacts"/>
+                <HBox alignment="CENTER">
+                    <Label text="Add Contacts"  style="-fx-font-weight: bold"/>
+                </HBox>
+
+                <Region minHeight="10"/>
+
+                <HBox>
+                    <TextField fx:id="searchFriendsBar" promptText="Search for users..." HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="searchFriendsBtn" onAction="#handleSearchFriends">
+                        <graphic>
+                            <ImageView fitWidth="16" fitHeight="16" preserveRatio="true">
+                                <image>
+                                    <Image url = "@search.png"/>
+                                </image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </HBox>
+
+                <Separator/>
+
+                <ListView fx:id="searchResultsList" VBox.vgrow="ALWAYS">
+
+                </ListView>
+
             </VBox>
 
             <VBox alignment="TOP_CENTER" fx:id="settingsContent" visible="false">

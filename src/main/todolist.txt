@@ -14,11 +14,22 @@
 
 - set unvisited for hyperlinks in settings content
 
-- add signup/ login through google for better security
-
 - add more database tables ()
 
 - swap password field and textfield with eye button
+
+- images instead of text for unadd and go to chat buttons
+
+- put time in the message cell.
+
+
+
+
+july 28:
+
+- make custom chat content cell
+- * when delete account, delete all contact rows in database of that account (make deleteAllContacts() in UserDAO IF NECESSARY)
+
 
 
 -----------------------------------------------------------------------------------------
@@ -38,4 +49,6 @@
 
 -  [/] hash passwords using BCrypt before storing in database
 
-- []
+- []  add signup/ login through google for better security
+
+- [] encrypt messages

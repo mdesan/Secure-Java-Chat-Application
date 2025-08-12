@@ -23,6 +23,8 @@ public class LoginController {
     public Label invalidCredsLabel;
     public TextField passwordTextField;
 
+    private MainChatController controller;
+
 
     public void goToSignupPage(ActionEvent actionEvent) throws IOException {
 
@@ -92,13 +94,33 @@ public class LoginController {
                     invalidCredsLabel.setManaged(false);
                     invalidCredsLabel.setVisible(false);
 
+                    Session.clear();
                     Session.setCurrentUser(user);
 
+
+
+//                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/chat/mainchat-view.fxml"));
+//                    Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+//                    Scene scene = new Scene(loader.load(), 850, 750);
+//
+//                    stage.setScene(scene);
+
+
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/chat/mainchat-view.fxml"));
-                    Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
                     Scene scene = new Scene(loader.load(), 850, 750);
 
+// ✅ THIS is where you get the FXML-wired controller
+                    MainChatController controller = loader.getController();
+
+// ✅ Now it's safe to call
+                    controller.refreshContacts();
+
+// ✅ Set the scene after you're done with logic
+                    Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
                     stage.setScene(scene);
+
+
+                    controller.refreshContacts();
 
 
                 }

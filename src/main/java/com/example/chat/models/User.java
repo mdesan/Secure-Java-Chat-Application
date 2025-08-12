@@ -9,6 +9,7 @@ public class User {
     private String email;
     private String hashedPassword;
     private Timestamp createdAt;
+    private boolean added = false;
 
     //for loading from database
     public User(int id, String username, String email, String hashedPassword, Timestamp createdAt) {
@@ -48,6 +49,11 @@ public class User {
         return this.createdAt;
     }
 
+    public boolean getAdded(){
+        return this.added;
+    }
+
+
     //setters
     public void setId(int id){
         this.id=id;
@@ -69,8 +75,9 @@ public class User {
         this.createdAt=createdAt;
     }
 
-
-
+    public void toggleAdd(){
+        this.added = !this.added;
+    }
 
 
 
