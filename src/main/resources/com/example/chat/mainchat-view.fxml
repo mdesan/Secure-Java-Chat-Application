@@ -257,7 +257,7 @@
             </Button>
 
 
-            <Button fx:id="sendButton" prefHeight="35" >
+            <Button fx:id="sendButton" prefHeight="35" onAction= "#sendMessage">
                 <graphic>
                     <ImageView fitWidth="24" fitHeight="24">
                         <image>

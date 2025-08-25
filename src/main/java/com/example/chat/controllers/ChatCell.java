@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
 
 public class ChatCell extends ListCell<User> {
 
@@ -17,6 +18,8 @@ public class ChatCell extends ListCell<User> {
     private Label preview;
     private Button deleteChat;
     private MainChatController controller;
+    private VBox vbox;
+    private HBox cell;
 
     public ChatCell(MainChatController controller) {
 
@@ -24,13 +27,34 @@ public class ChatCell extends ListCell<User> {
 
         this.controller = controller;
 
+
         username = new Label();
         preview = new Label();
+
+        vbox = new VBox(username, preview);
+
         timestamp = new Label();
         deleteChat = new Button("X");
 
-        content = new HBox(username, timestamp, preview);
+        cell = new HBox(vbox, timestamp);
+
+        content = new HBox(cell, deleteChat);
         content.setSpacing(10);
+
+        cell.setOnMouseClicked(event -> {
+            if (!isEmpty() && getItem() != null) {
+                controller.header.setText(getItem().getUsername());
+                controller.loadConversation(getItem());
+            }
+        });
+
+        deleteChat.setOnAction(e -> {
+
+
+
+        });
+
+
 
     }
 
@@ -42,8 +66,8 @@ public class ChatCell extends ListCell<User> {
         if (empty || user == null) {
             setText(null);
             setGraphic(null);
-        } else {
-
+        }
+        else {
 
 
 

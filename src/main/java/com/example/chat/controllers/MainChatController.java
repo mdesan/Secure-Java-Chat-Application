@@ -1,5 +1,6 @@
 package com.example.chat.controllers;
 
+import com.example.chat.client.Client;
 import com.example.chat.db.MessageDAO;
 import com.example.chat.db.UserDAO;
 import com.example.chat.models.Message;
@@ -18,6 +19,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.Socket;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.List;
@@ -60,6 +62,10 @@ public class MainChatController implements Initializable {
     //main chat
     public Label header;
     public ListView<Message> messageListView;
+    public Button sendButton;
+    public TextField messageInput;
+
+    public Client client;
 
 
     private  ObservableList<User> contactList = FXCollections.observableArrayList();
@@ -203,6 +209,16 @@ public class MainChatController implements Initializable {
         contactsListView.setCellFactory(listView -> new ContactCell(this));
         messageListView.setCellFactory(list -> new MessageCell());
 
+        try{
+            Socket socket = new Socket("localhost", 12345);
+
+            client = new Client(socket, Session.getCurrentUser().getUsername(), this);
+
+            new Thread(client).start();
+        }
+        catch(IOException e){
+            e.printStackTrace();
+        }
 
     }
 
@@ -222,7 +238,37 @@ public class MainChatController implements Initializable {
 
         messageListView.getItems().setAll(conversation);
 
+        Session.setCurrentChatPartner(selectedUser);
+
     }
 
 
+    public void sendMessage(ActionEvent actionEvent) {
+
+        String message = messageInput.getText().trim();
+
+        if(!message.isEmpty() && Session.getCurrentChatPartner()!=null){
+            client.sendMessage(message);
+            messageInput.clear();
+        }
+
+    }
+
+    public void handleIncomingMessage(String senderUsername, String messageText) {
+
+        User currentChatPartner = Session.getCurrentChatPartner();
+
+        if (currentChatPartner != null) {
+            // Check if the message is from the current chat partner OR from yourself
+            String currentUserUsername = Session.getCurrentUser().getUsername();
+
+            if (senderUsername.equals(currentChatPartner.getUsername()) ||
+                    senderUsername.equals(currentUserUsername)) {
+
+                // Refresh the conversation to show the new message
+                loadConversation(currentChatPartner);
+            }
+        }
+
+    }
 }

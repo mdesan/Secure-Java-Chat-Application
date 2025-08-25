@@ -2,6 +2,7 @@ package com.example.chat.controllers;
 
 import com.example.chat.db.UserDAO;
 import com.example.chat.models.User;
+import com.example.chat.util.Session;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -66,6 +67,7 @@ public class ContactCell extends ListCell<User> {
 
                 controller.header.setText(user.getUsername());
                 controller.loadConversation(user);
+                Session.setCurrentChatPartner(user);
 
             });
 

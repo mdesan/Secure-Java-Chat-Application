@@ -53,13 +53,13 @@ public class MessageDAO {
 
 
     //add message into database
-    public static boolean sendMessage(User user, String text) {
+    public static boolean sendMessage(User user,User recipient, String text) {
 
         String query = "insert into  messages (sender_id, receiver_id, message_text) values (?, ?, ?)";
 
         try (Connection connection = DBConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
-            statement.setInt(1, Session.getCurrentUser().getId());
+            statement.setInt(1, recipient.getId());
             statement.setInt(2, user.getId());
             statement.setString(3, text);
 
