@@ -243,29 +243,37 @@ public class MainChatController implements Initializable {
     }
 
 
+
+
+
+
     public void sendMessage(ActionEvent actionEvent) {
 
         String message = messageInput.getText().trim();
+        User chatPartner = Session.getCurrentChatPartner();
 
-        if(!message.isEmpty() && Session.getCurrentChatPartner()!=null){
-            client.sendMessage(message);
+        if(!message.isEmpty() && chatPartner != null){
+            String formattedMessage = "MESSAGE:" + chatPartner.getUsername() + ":" + message;
+            client.sendMessage(formattedMessage);
             messageInput.clear();
         }
 
     }
+
+
 
     public void handleIncomingMessage(String senderUsername, String messageText) {
 
         User currentChatPartner = Session.getCurrentChatPartner();
 
         if (currentChatPartner != null) {
-            // Check if the message is from the current chat partner OR from yourself
+
             String currentUserUsername = Session.getCurrentUser().getUsername();
 
             if (senderUsername.equals(currentChatPartner.getUsername()) ||
                     senderUsername.equals(currentUserUsername)) {
 
-                // Refresh the conversation to show the new message
+
                 loadConversation(currentChatPartner);
             }
         }

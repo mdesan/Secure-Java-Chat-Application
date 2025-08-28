@@ -77,17 +77,7 @@ public class Client extends Thread{
     }
 
     public static void main(String[] args) throws IOException {
-//        Scanner scanner = new Scanner(System.in);
-//        System.out.print("Enter your username: ");
-//        String username = scanner.nextLine();
-//
-//        Socket socket = new Socket("localhost", 12345); // or server IP
-//        Client client = new Client(socket, username);
-//
-//        while (true) {
-//            String msg = scanner.nextLine();
-//            client.sendMessage(msg);
-//        }
+
     }
 
 

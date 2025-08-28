@@ -25,16 +25,11 @@ public class Session {
 
 
     public static void setCurrentChatPartner(User user){
-        user = currentChatPartner;
+        currentChatPartner = user;
     }
 
     public static User getCurrentChatPartner(){
         return currentChatPartner;
     }
-
-
-
-
-
 
 }

@@ -81,7 +81,7 @@ public class ClientHandler implements Runnable {
                                 recipientClient.sendToClient(this.username + ":" + messageText);
                             }
 
-                            this.sendToClient(this.username + ":" + recipientUserName + ": " + messageText);
+                            this.sendToClient(this.username + ":" + messageText);
                         }
 
                     }

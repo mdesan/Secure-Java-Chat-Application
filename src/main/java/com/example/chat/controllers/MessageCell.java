@@ -40,11 +40,11 @@ public class MessageCell extends ListCell<Message> {
                     setText("[Deleted user]: " + message.getText());
                 }
 
-                if(username.equals(Session.getCurrentUser().getUsername())){
+                else if(username.equals(Session.getCurrentUser().getUsername())){
                     setText("You" + ": " + message.getText());
                 }
 
-                else{
+                else if(username.equals(Session.getCurrentChatPartner().getUsername())){
                     setText(username + ": " + message.getText());
                 }
 
